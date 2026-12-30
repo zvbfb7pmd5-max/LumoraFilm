@@ -714,11 +714,10 @@ body.no-anim #drawer,body.no-anim #drawer .dpanel{transition:none;animation:none
 /* intro: one full-screen contour, letters one by one */
 @property --sw{syntax:'<angle>';inherits:false;initial-value:0deg}
 #intro{animation:leave .6s cubic-bezier(.6,0,.3,1) 2.5s forwards}
-#intro::before{content:'';position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));border:2px solid #a993ff;border-radius:2.2rem;box-shadow:inset 0 0 22px rgba(169,147,255,.45);-webkit-mask-image:conic-gradient(from calc(-1*var(--sw)),#000 calc(2*var(--sw)),transparent 0);mask-image:conic-gradient(from calc(-1*var(--sw)),#000 calc(2*var(--sw)),transparent 0);animation:sweep 1.5s cubic-bezier(.6,0,.25,1) both,hue 3s linear infinite}
+#intro::before{content:'';position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));border:2px solid #a993ff;border-radius:2.2rem;box-shadow:inset 0 0 22px rgba(169,147,255,.45);-webkit-mask-image:conic-gradient(from calc(-1*var(--sw)),#000 calc(2*var(--sw)),transparent 0);mask-image:conic-gradient(from calc(-1*var(--sw)),#000 calc(2*var(--sw)),transparent 0);animation:sweep 1.5s cubic-bezier(.6,0,.25,1) both}
 @keyframes sweep{to{--sw:180deg}}
-#intro span{display:inline-block;animation:rise1 .65s cubic-bezier(.2,1.3,.35,1) calc(.3s + var(--i)*.16s) both,flash .45s ease-out calc(.75s + var(--i)*.16s),iris1 2s linear calc(var(--i)*-.18s) infinite;background-image:linear-gradient(100deg,#b9a6ff,#7fd4ff,#9affd9,#ffe29a,#ff9ecb,#b9a6ff);background-size:300% 100%}
-@keyframes iris1{from{background-position:0 0}to{background-position:150% 0}}
-@keyframes hue{to{filter:hue-rotate(360deg)}}
+#intro span{display:inline-block;animation:rise1 .65s cubic-bezier(.2,1.3,.35,1) calc(.3s + var(--i)*.16s) both,flash .45s ease-out calc(.75s + var(--i)*.16s);background-image:linear-gradient(#b9a6ff,#b9a6ff);background-size:300% 100%}
+
 @keyframes flash{0%,100%{filter:brightness(1) drop-shadow(0 0 0 transparent)}35%{filter:brightness(1.9) drop-shadow(0 0 8px #e4dcff) drop-shadow(0 0 22px #a993ff)}}
 @keyframes rise1{from{opacity:0;transform:translateY(.6em) scale(1.5);filter:blur(12px) brightness(2.2)}60%{opacity:1;filter:blur(0) brightness(1.6)}}
 #intro::after{animation:line .8s var(--ease) 1.3s both}
